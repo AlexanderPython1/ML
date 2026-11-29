@@ -47,11 +47,11 @@ def save_blacklist(entries):
 
 
 blacklist = load_blacklist()
-# 1. Настройка GPU 
+# Настройка GPU 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"[*] Используется устройство: {device}")
 
-# 2. Архитектура нейросети 
+# Архитектура нейросети 
 class FirewallBrain(nn.Module):
     def __init__(self, input_dim):
         super(FirewallBrain, self).__init__()
@@ -169,7 +169,7 @@ def packet_callback(pkt):
             loss_train.backward()
             optimizer.step()
 
-# Запуск сниффера; anomalous TCP traffic is recorded, not counterattacked.
+# Запуск сниффера
 print("[*] Defensive monitor started. Listening for traffic...")
 sniff(prn=packet_callback, store=0)
         
